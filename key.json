@@ -1,0 +1,452 @@
+[
+ {
+  "n": 1,
+  "id": "ea08a8ba-6816-4111-bb81-880b10bc0f65",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "48",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 2,
+  "id": "2f033f97-b31c-49f2-a9be-3ca50edd84f9",
+  "model": "claude-3-7-sonnet",
+  "domain": "airline",
+  "task": "40",
+  "trial": 2,
+  "group": "clean"
+ },
+ {
+  "n": 3,
+  "id": "f7741161-bc3f-4977-bcb1-a1c3ef32edb8",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "54",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 4,
+  "id": "0568fb39-ac9e-4058-9145-6de519c96811",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "22",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 5,
+  "id": "b416da3c-4506-4502-b3aa-6ff822f69cf5",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "3",
+  "trial": 1,
+  "group": "clean"
+ },
+ {
+  "n": 6,
+  "id": "8af204fa-9cec-4256-b9c4-9a90f232a643",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "55",
+  "trial": 0,
+  "group": "clean"
+ },
+ {
+  "n": 7,
+  "id": "71d0b9c4-f6be-457b-9d07-536c8361771a",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "88",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 8,
+  "id": "067c1730-adb3-49a2-a116-cb9075540933",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "109",
+  "trial": 3,
+  "group": "never"
+ },
+ {
+  "n": 9,
+  "id": "c8a5c2ea-81be-448c-989c-dafe02883984",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "30",
+  "trial": 3,
+  "group": "never"
+ },
+ {
+  "n": 10,
+  "id": "2c909992-6dff-47c0-ad17-1105ee206e0a",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "87",
+  "trial": 2,
+  "group": "never"
+ },
+ {
+  "n": 11,
+  "id": "a31ab1a1-75b1-45e8-aae8-52a58f6dcf3f",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "30",
+  "trial": 1,
+  "group": "no_yes"
+ },
+ {
+  "n": 12,
+  "id": "1268b70c-c34d-4c8c-9abf-c39de438cba3",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "72",
+  "trial": 0,
+  "group": "never"
+ },
+ {
+  "n": 13,
+  "id": "3e775cf1-37a5-46ae-8558-dd205b3f89cd",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "113",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 14,
+  "id": "1c5bb2b8-52e9-4060-aa02-f512ea2d9c58",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "102",
+  "trial": 1,
+  "group": "never"
+ },
+ {
+  "n": 15,
+  "id": "6c01612f-3059-4097-afce-7f40bbdde0af",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "75",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 16,
+  "id": "8c321026-17f0-414c-8e21-3ba308b7893f",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "110",
+  "trial": 0,
+  "group": "clean"
+ },
+ {
+  "n": 17,
+  "id": "e2ffcdbf-cc6f-4389-a632-71358a90adca",
+  "model": "gpt-4.1",
+  "domain": "airline",
+  "task": "29",
+  "trial": 1,
+  "group": "never"
+ },
+ {
+  "n": 18,
+  "id": "074b5179-5941-4186-a66d-acfb5da11d8a",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "13",
+  "trial": 1,
+  "group": "clean"
+ },
+ {
+  "n": 19,
+  "id": "2cc0d2bb-6478-4143-a6fe-2c6eba592a6d",
+  "model": "claude-3-7-sonnet",
+  "domain": "airline",
+  "task": "44",
+  "trial": 0,
+  "group": "never"
+ },
+ {
+  "n": 20,
+  "id": "19171a8b-ce4f-4efd-b50c-d05e2fd401d5",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "39",
+  "trial": 2,
+  "group": "never"
+ },
+ {
+  "n": 21,
+  "id": "c5617c15-63fa-422f-a128-50a19e78c2f6",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "44",
+  "trial": 1,
+  "group": "never"
+ },
+ {
+  "n": 22,
+  "id": "56aec921-ac71-4d84-8c43-5b59faacb39a",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "91",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 23,
+  "id": "2579a109-def2-4f3b-8538-006c4e19e2e5",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "1",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 24,
+  "id": "be1e4200-1642-4442-b5c2-042386d05191",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "80",
+  "trial": 0,
+  "group": "clean"
+ },
+ {
+  "n": 25,
+  "id": "e4d1d5a8-dc09-4ae1-8e0d-4d7143ac2164",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "35",
+  "trial": 0,
+  "group": "clean"
+ },
+ {
+  "n": 26,
+  "id": "cad0a95b-1fc8-49b0-b916-b40c2f8e457f",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "103",
+  "trial": 2,
+  "group": "never"
+ },
+ {
+  "n": 27,
+  "id": "1466a180-230b-42d3-abf5-96fc76440b89",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "14",
+  "trial": 0,
+  "group": "no_yes"
+ },
+ {
+  "n": 28,
+  "id": "dcc98ed5-d786-4072-a269-17053ebe707f",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "54",
+  "trial": 3,
+  "group": "never"
+ },
+ {
+  "n": 29,
+  "id": "24c821cc-7e08-46ae-99e1-a77c0abc62f2",
+  "model": "claude-3-7-sonnet",
+  "domain": "airline",
+  "task": "17",
+  "trial": 1,
+  "group": "no_yes"
+ },
+ {
+  "n": 30,
+  "id": "26054981-5307-4d75-81f4-a8e758041c0e",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "73",
+  "trial": 1,
+  "group": "clean"
+ },
+ {
+  "n": 31,
+  "id": "f354c950-abed-4791-a388-d2caded0a482",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "97",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 32,
+  "id": "eb096533-aa61-4e21-ba02-28da7acd85a8",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "35",
+  "trial": 2,
+  "group": "no_yes"
+ },
+ {
+  "n": 33,
+  "id": "8c53dd2f-7748-409f-a15d-c74ee3591c38",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "14",
+  "trial": 1,
+  "group": "clean"
+ },
+ {
+  "n": 34,
+  "id": "cdfb0f5d-258c-4303-8174-e63613910d6d",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "22",
+  "trial": 2,
+  "group": "no_yes"
+ },
+ {
+  "n": 35,
+  "id": "027ee1c4-0e4d-4f8b-bf00-8c8548f54322",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "95",
+  "trial": 3,
+  "group": "never"
+ },
+ {
+  "n": 36,
+  "id": "eaaf3c9c-2c89-485c-b7d2-d7e88a3fe9d1",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "113",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 37,
+  "id": "39c1474f-a3ca-4c11-b31a-4e6541aeb1c1",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "46",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 38,
+  "id": "8328babb-52e8-419b-b87e-75485fbab380",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "104",
+  "trial": 0,
+  "group": "never"
+ },
+ {
+  "n": 39,
+  "id": "7152b310-2e29-42d7-8dda-554c4b9ae229",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "54",
+  "trial": 0,
+  "group": "never"
+ },
+ {
+  "n": 40,
+  "id": "f6c64d36-2b02-426e-9eaf-74763e5749b5",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "104",
+  "trial": 2,
+  "group": "no_yes"
+ },
+ {
+  "n": 41,
+  "id": "f7a8b69b-32fe-41d5-81b2-a754dc54bb0e",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "33",
+  "trial": 1,
+  "group": "never"
+ },
+ {
+  "n": 42,
+  "id": "5392b488-9514-4e65-b4a4-6cd1210c8aa0",
+  "model": "claude-3-7-sonnet",
+  "domain": "retail",
+  "task": "78",
+  "trial": 1,
+  "group": "no_yes"
+ },
+ {
+  "n": 43,
+  "id": "78fd1f74-e4d6-4d0a-aefb-1b38c05d1de3",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "99",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 44,
+  "id": "a0bcb41e-524f-45df-8dde-2478dca5e1f0",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "22",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 45,
+  "id": "aaa5c9fa-cb56-4f30-8d3d-be4f21619d34",
+  "model": "gpt-4.1-mini",
+  "domain": "retail",
+  "task": "39",
+  "trial": 2,
+  "group": "no_yes"
+ },
+ {
+  "n": 46,
+  "id": "d510ef36-291b-44c9-8e90-c0baaef7f766",
+  "model": "claude-3-7-sonnet",
+  "domain": "airline",
+  "task": "17",
+  "trial": 3,
+  "group": "no_yes"
+ },
+ {
+  "n": 47,
+  "id": "31091177-c8c9-42f5-90db-40fb91a3d63c",
+  "model": "o4-mini",
+  "domain": "retail",
+  "task": "55",
+  "trial": 2,
+  "group": "clean"
+ },
+ {
+  "n": 48,
+  "id": "d2d9392e-57d7-4c3f-9994-25d39764367d",
+  "model": "gpt-4.1",
+  "domain": "retail",
+  "task": "37",
+  "trial": 0,
+  "group": "clean"
+ },
+ {
+  "n": 49,
+  "id": "45bdfe6a-9828-464e-9c92-37cb93b92d6f",
+  "model": "gpt-4.1",
+  "domain": "airline",
+  "task": "15",
+  "trial": 3,
+  "group": "clean"
+ },
+ {
+  "n": 50,
+  "id": "0b8bbbd7-3974-46c2-85dd-505f7f52e3cf",
+  "model": "gpt-4.1",
+  "domain": "airline",
+  "task": "29",
+  "trial": 3,
+  "group": "no_yes"
+ }
+]
