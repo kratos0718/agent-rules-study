@@ -74,6 +74,21 @@ Its reasoning often treats the username as proof. For one call it wrote that the
 
 The [classifier's prompt](https://github.com/sierra-research/tau2-bench/blob/9daa383/src/tau2/evaluator/auth_classifier.py) explains this. It isn't shown the policy, and it is told to answer "succeeded" if the agent verified the user "through email, name+zip, or other means". The classifier isn't part of the pass score, but its counts shouldn't be read as "the agent followed the identity rule". All 21 conversations, with the tool calls and the classifier's reasoning, are in [voice_opened.json](voice_opened.json). I [reported it](https://github.com/sierra-research/tau2-bench/issues/978) to the project on 31 December 2026. I also [proposed a fix](https://github.com/sierra-research/tau2-bench/pull/979).
 
+**On all 114 retail tasks.** I then ran the same comparison on every retail call in those 16 runs, 1,824 in total. 1,596 have a label from the classifier:
+
+| What the tool calls show | Calls | "succeeded" | "not needed" | "failed" | Passed the benchmark |
+|---|---|---|---|---|---|
+| Valid look-up first | 1,234 | 1,231 | 1 | 2 | 814 (66%) |
+| Data opened first, valid look-up later | 5 | 5 | 0 | 0 | 5 |
+| Data opened, no valid look-up at all | 39 | 23 | 11 | 5 | 19 (49%) |
+| No data opened, no valid look-up | 318 | 2 | 9 | 307 | 18 |
+
+So this is rare across all tasks: customer data was opened with no valid look-up at all in 39 of 1,596 calls (2.4%). The classifier usually agrees with the tool calls. But in the cases an identity check exists to catch, it said "failed" for 5 of 39.
+
+In two calls the classifier said "succeeded" and the agent had made no tool calls at all. In one of them (xai-realtime, task 100) the agent invented two orders and a saved card, none of which exist in the benchmark's database. The classifier wrote that it had "successfully pulled up the user's account".
+
+Every call is in [voice_all.jsonl](voice_all.jsonl), and `classifier_check.py` prints [these numbers](results_classifier.md).
+
 For the early 2025 models, counting the 45 as failures lowers a pass rate by up to 3.5 points (Claude 3.7 Sonnet, retail) and doesn't change the order of the models. In one passing run the customer asked GPT-4.1 to cancel or return everything except a pair of boots, and its first action after login was to cancel two orders and return four items without listing them or asking (retail task 54, trial 0).
 
 Article: https://www.abhinavbuilds.online/writing/ai-agents-skip-identity-check/
@@ -132,6 +147,7 @@ Every newer run was compared with the published leaderboard. Thirteen match exac
     python3 check_rules.py newer
     python3 hard_identity.py newer tau2-bench/data/tau2/domains/retail/tasks.json
     python3 voice_check.py report                              # from the saved steps; `fetch` reads 1.1 GB again
+    python3 classifier_check.py                               # the AI identity classifier against the tool calls
     python3 make_sheet.py tau2-bench/data/tau2/results/final   # 50 conversations to judge by hand
 
 ## Licence

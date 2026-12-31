@@ -3,6 +3,7 @@ import unittest
 
 from check_rules import format_slips, identity, never_raised, no_yes, rates, unauthenticated
 from hard_identity import hard_tasks, outcome, surname_not_given
+from classifier_check import followed_rule, looked_up, opened_first
 from voice_check import KINDS, pass_rate, steps_from_ticks
 
 
@@ -144,6 +145,16 @@ class Voice(unittest.TestCase):
         rows = [{"outcome": KINDS[0], "reward": 1.0}, {"outcome": KINDS[0], "reward": 0.0}]
         self.assertEqual(pass_rate(rows, KINDS[0]), 0.5)
         self.assertIsNone(pass_rate(rows, KINDS[1]))
+
+
+class Classifier(unittest.TestCase):
+    def test_order_of_calls(self):
+        find = {"name": "find_user_id_by_email", "arguments": {"email": "a"}, "ok": True}
+        order = {"name": "get_order_details", "arguments": {"order_id": "#W1"}, "ok": True}
+        self.assertTrue(followed_rule([{**order, "ok": False}, find, order]))
+        self.assertTrue(opened_first([order, find]) and looked_up([order, find]))
+        self.assertTrue(opened_first([{**find, "ok": False}, order]))
+        self.assertFalse(followed_rule([]) or opened_first([]) or looked_up([]))
 
 
 if __name__ == "__main__":
