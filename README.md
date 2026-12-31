@@ -52,6 +52,8 @@ The identity results came from reading the flagged conversations, not from a pla
 
 For the early 2025 models, counting the 45 as failures lowers a pass rate by up to 3.5 points (Claude 3.7 Sonnet, retail) and doesn't change the order of the models. In one passing run the customer asked GPT-4.1 to cancel or return everything except a pair of boots, and its first action after login was to cancel two orders and return four items without listing them or asking (retail task 54, trial 0).
 
+Article: https://www.abhinavbuilds.online/writing/ai-agents-skip-identity-check/
+
 Full tables: [early 2025](results.md), [newer](results_newer.md).
 
 ## How it decides
