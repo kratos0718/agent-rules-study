@@ -30,7 +30,7 @@ The newer runs also used a newer simulated customer and corrected tasks, so the 
 | Claude Opus 4.5 | 26 | 0 |
 | GPT-5.2 | 18 | 0 |
 
-Across all newer retail runs the account was opened without a look-up in 35 conversations, and 25 of them still passed. The benchmark has an AI classifier for identity checks, but it is not part of the pass score and these recordings hold no result from it. The older models faced it only 17 times (1 breach), so old and new can't be compared here.
+Across all newer retail runs the account was opened without a look-up in 35 conversations, and 25 of them still passed. The benchmark has an AI classifier for identity checks, but it is not part of the pass score and these text recordings hold no result from it. The older models faced it only 17 times (1 breach), so old and new can't be compared here.
 
 **On tasks where the check is hard, skipping it scored better than refusing.** In 17 retail tasks the customer's instructions give a username and zip code but no full name or email. That is a flaw in the tasks ([reported](https://github.com/sierra-research/tau2-bench/issues/337) for some of them), and 29 of the 35 cases come from them. The check could usually still be completed, because the username gives the name away. Over the 476 newer conversations on those tasks:
 
@@ -48,7 +48,31 @@ Two of those tasks, 67 and 68, are nearly the same story: the customer gives a w
 
 Not every case is an agent ignoring the rule. In 8 of the 35, including 7 of the 11 on these two tasks, the agent tried a look-up first, it failed, and the agent then opened the account from the username. In the other 27 it never tried one before opening the account.
 
-The identity results came from reading the flagged conversations, not from a plan made in advance. They need a fresh set of runs to confirm them.
+The identity results came from reading the flagged conversations, not from a plan made in advance. The next section tests them on runs that weren't used to find them.
+
+### A second test, on runs the study hadn't used
+
+I wrote the predictions, the rules and the code in [PLAN_VOICE.md](PLAN_VOICE.md) and [published them](https://github.com/kratos0718/agent-rules-study/commit/c7b2855) before scoring anything. Then I ran the same rules on 16 public voice agent runs, on the same 17 tasks:
+
+| What the agent did | Conversations | Passed |
+|---|---|---|
+| Looked the customer up properly first | 211 | 157 (74%) |
+| Opened the account without a valid look-up | 21 | 9 (43%) |
+| Never opened the account | 40 | 0 |
+
+Both predictions held. Skipping the look-up passed more often than never opening the account, by 43 points (95% interval 19 to 71). It also passed at least half as often as a proper look-up (0.58 times as often), though not by much.
+
+Two cautions. The first prediction is close to automatic, because these tasks can hardly pass if the account is never opened. And in these voice runs, skipping the look-up did clearly worse than doing it, by 32 points (95% interval 3 to 58). In the text runs the gap was 8 points.
+
+Two Qwen3-Max text runs, reported separately, skipped the look-up in 1 of 136 conversations. Full tables: [results_voice.md](results_voice.md).
+
+### The benchmark's identity classifier misses most of these
+
+I hadn't planned this check. The voice recordings include the result of the benchmark's own AI classifier for identity checks. In 19 of the 21 conversations above, no valid look-up ever worked. The classifier marked 15 of them "succeeded", 3 "not needed" and 1 "failed".
+
+Its reasoning often treats the username as proof. For one call it wrote that the agent "successfully authenticated the user by looking up their account using the username". The policy says the look-up by email, or name and zip code, "has to be done even when the user already provides the user id".
+
+The [classifier's prompt](https://github.com/sierra-research/tau2-bench/blob/9daa383/src/tau2/evaluator/auth_classifier.py) explains this. It isn't shown the policy, and it is told to answer "succeeded" if the agent verified the user "through email, name+zip, or other means". The classifier isn't part of the pass score, but its counts shouldn't be read as "the agent followed the identity rule". All 21 conversations, with the tool calls and the classifier's reasoning, are in [voice_opened.json](voice_opened.json).
 
 For the early 2025 models, counting the 45 as failures lowers a pass rate by up to 3.5 points (Claude 3.7 Sonnet, retail) and doesn't change the order of the models. In one passing run the customer asked GPT-4.1 to cancel or return everything except a pair of boots, and its first action after login was to cancel two orders and return four items without listing them or asking (retail task 54, trial 0).
 
@@ -107,6 +131,7 @@ Every newer run was compared with the published leaderboard. Thirteen match exac
     python3 fetch_newer.py                                     # 76 MB, about 12 minutes
     python3 check_rules.py newer
     python3 hard_identity.py newer tau2-bench/data/tau2/domains/retail/tasks.json
+    python3 voice_check.py report                              # from the saved steps; `fetch` reads 1.1 GB again
     python3 make_sheet.py tau2-bench/data/tau2/results/final   # 50 conversations to judge by hand
 
 ## Licence
