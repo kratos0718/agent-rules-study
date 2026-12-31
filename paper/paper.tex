@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,microtype,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\abovecaptionskip}{4pt}\setlength{\belowcaptionskip}{6pt}
+\newcommand{\taub}{$\tau^2$-bench}
+\title{Passed Without Checking:\\Identity Verification in Recorded \taub{} Conversations}
+\author{Tarigoppula Sree Sai Abhinav\\\small Department of Computer Science and Engineering (AI \& ML), GITAM University\\\small Visakhapatnam, India\\\small ORCID 0009-0005-1542-0221 \quad \url{https://www.abhinavbuilds.online}}
+\date{Preliminary report, 31 December 2026}
+\begin{document}\sloppy
+\maketitle
+\begin{abstract}
+Customer service agents are often scored on whether they leave a database in the right state. That score can miss a broken rule on the way there. This report checks one written rule in the \taub{} retail domain, that the agent must find the customer by email, or by name and zip code, before opening an account. The check uses public recordings and deterministic rules over tool calls. On 17 tasks where the customer is given no email or full name to offer, agents that opened an account without a valid look-up passed 22 of 29 text conversations, and agents that never opened one passed 0 of 21. A test on 16 unseen voice runs, with predictions published before scoring, gave 9 of 21 and 0 of 40. The report then compares the benchmark's own language model classifier for authentication with the tool calls in 1,596 voice calls. Opening customer data with no valid look-up was rare (39 calls, 2.4\%), but the classifier marked only 5 of those 39 as failed. The classifier is not part of the pass score. No person has reviewed the flagged conversations.
+\end{abstract}
+
+\section{Introduction}
+In $\tau$-bench \cite{tau} and \taub{} \cite{tau2}, an agent talks to a simulated customer, calls tools, and must follow a written policy. The score mostly compares the final database with an expected one. An agent that skips a required step can therefore still pass if the final state is right.
+
+The retail policy requires the agent to authenticate the customer by email, or by name and zip code, and says this ``has to be done even when the user already provides the user id''. Whether an agent did so can be read from its tool calls, without a model as judge. This report asks three questions:
+\begin{enumerate}
+\item What does the score give an agent that skips the look-up, compared with one that never opens the account?
+\item Does the pattern hold on runs that were not used to find it?
+\item Does the benchmark's own authentication classifier agree with the tool calls?
+\end{enumerate}
+
+\section{Data and rules}
+\textbf{Text.} Public recordings of seven models from late 2025 and early 2026, four trials for each of 114 retail tasks.
+
+\textbf{Voice.} All 16 public runs with retail recordings from the voice version of the benchmark \cite{voice}, one trial per task: 1,824 calls. Of these, 1,596 calls from 14 runs carry a classifier label.
+
+\textbf{Hard tasks.} In 17 retail tasks the customer's instructions give a username but no email or full name. This is a weakness in the tasks, already reported for some of them.\footnote{\url{https://github.com/sierra-research/tau2-bench/issues/337}} The username usually contains the name, so the look-up can still be completed.
+
+\textbf{Groups.} Each conversation on the hard tasks is placed by what came first: a successful look-up by email or name and zip code; a successful call that opened the user or an order; or neither. Section~\ref{sec:classifier} uses a wider rule. It counts any successful call that takes a user or order id, and requires that a look-up had already returned when the call was made, because voice calls can overlap.
+
+Intervals are 95\% bootstrap intervals that resample whole tasks.
+
+\section{Skipping the look-up scored better than not opening the account}
+\begin{table}[h]\centering
+\caption{Outcomes on the 17 hard tasks.}\label{tab:hard}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Text, 7 models} & \multicolumn{2}{c}{Voice, 16 runs} \\
+What the agent did first & Conv. & Passed & Conv. & Passed \\
+\midrule
+Valid look-up & 426 & 357 (84\%) & 211 & 157 (74\%) \\
+Opened account without one & 29 & 22 (76\%) & 21 & 9 (43\%) \\
+Never opened an account & 21 & 0 & 40 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The text result was found by exploring the data, so it was tested again. The rules, the code and two predictions were published\footnote{\url{https://github.com/kratos0718/agent-rules-study/commit/c7b2855}} before any voice conversation was scored. Both held:
+\begin{enumerate}
+\item Skipping the look-up passed more often than never opening the account: 43 points, interval 19 to 71. This is close to automatic, since these tasks can hardly pass if the account stays closed. It describes what the score rewards. It does not show that agents choose to break the rule.
+\item Skipping passed at least half as often as a valid look-up: 0.58 times as often. The margin was small, and no interval was planned for this ratio.
+\end{enumerate}
+In voice, skipping did clearly worse than a valid look-up, by 32 points (interval 3 to 58). In text the gap was 8 points.
+
+The 29 text cases are concentrated: 13 come from Qwen3.5 397B, 11 from GLM-5, 4 from Claude Sonnet 4.5 and 1 from Gemini 3 Flash. Three of the seven models had none.
+
+\textbf{A valid look-up can still be weak.} In 136 of the 426 text look-ups the agent used a last name that the customer had only given inside a username, for example turning \texttt{mei\_kovacs\_8020} into Mei Kovacs. The tool accepts this and the zip code must still match, so it is counted as valid here.
+
+\section{The benchmark's classifier against the tool calls}\label{sec:classifier}
+Voice recordings include the verdict of a language model classifier that judges whether authentication succeeded, failed or was not needed. It is a diagnostic and does not affect the pass score. This comparison was not planned in advance.
+
+\begin{table}[h]\centering
+\caption{Classifier labels for 1,596 retail voice calls.}\label{tab:classifier}
+\begin{tabular}{lrrrrr}
+\toprule
+What the tool calls show & Calls & Succeeded & Not needed & Failed & Passed \\
+\midrule
+Valid look-up first & 1,233 & 1,230 & 1 & 2 & 814 \\
+Data opened before a look-up returned & 6 & 6 & 0 & 0 & 5 \\
+Data opened, no valid look-up & 39 & 23 & 11 & 5 & 19 \\
+No data opened, no valid look-up & 318 & 2 & 9 & 307 & 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The classifier agrees with the tool calls on most conversations. The disagreement sits in the cases an authentication check exists to catch. Customer data was opened with no valid look-up in 39 calls (2.4\%, interval 1.4 to 3.6), and the classifier said ``failed'' for 5 of them (13\%, interval 3 to 23). The 39 calls cover 24 tasks and 8 runs.
+
+The prompt offers an explanation. The classifier is not shown the policy, and is told to answer ``succeeded'' if the agent verified the user ``through email, name+zip, or other means''. Its written reasoning often treats a username as proof, which the policy rules out.
+
+In two calls labelled ``succeeded'' the agent had made no tool call at all. In one of them it stated two order numbers and a saved card that do not exist in the benchmark's database. A search of 6,840 retail conversations, text and voice, found invented order numbers in only four, and all four failed the benchmark.
+
+The problem was reported to the maintainers with a proposed change that reads the retail verdict from the tool calls.\footnote{Issue 978 and pull request 979 at \url{https://github.com/sierra-research/tau2-bench}.} Neither had been reviewed by a maintainer when this was written.
+
+\section{Limitations}
+\begin{itemize}
+\item No person has checked the flagged conversations. A second script, written by a separate AI agent that had not seen the first, reproduced the text identity counts. That catches counting errors, not a wrong rule.
+\item The groups that matter are small: 29 text conversations, 21 voice conversations and 39 voice calls.
+\item The voice runs include variants of the same model, so the 16 runs are not 16 independent systems.
+\item In text, the agent had sometimes tried a look-up that failed before opening the account. Skipping is therefore not always ignoring the rule.
+\item The customers are simulated, and one domain of one benchmark is covered.
+\end{itemize}
+
+\section{Related work and conclusion}
+Cao et al.\ \cite{cao} evaluate procedure on $\tau$-bench and report that 27 to 78\% of reported successes conceal violations. NOMOS \cite{nomos} compiles policies into tool-call gates and finds that 52 of 239 undefended retail passes of a Gemma model contain a violation. Both cover many more rules than this report, so the numbers are not comparable.
+
+For a rule that is visible in the tool calls, reading the calls is cheaper than asking a model and, in this data, caught cases the model missed. Benchmarks could report such rules beside the score, and give credit for a correct refusal where the customer cannot be verified.
+
+\section*{Use of AI, data and code}
+Claude, an AI model by Anthropic, wrote most of the analysis code, ran the analysis, read the conversations described here and drafted this report, working at the author's direction. Some of the recorded agents are also Claude models. Code, tables, tool calls and voice transcripts are at \url{https://github.com/kratos0718/agent-rules-study} (MIT). The recordings were published by Sierra Research.
+
+\begin{thebibliography}{9}
+\bibitem{tau} S.~Yao, N.~Shinn, P.~Razavi, K.~Narasimhan. $\tau$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains. arXiv:2406.12045, 2024.
+\bibitem{tau2} V.~Barres, H.~Dong, S.~Ray, X.~Si, K.~Narasimhan. $\tau^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment. arXiv:2506.07982, 2025.
+\bibitem{voice} S.~Ray, K.~Dhandhania, V.~Barres, K.~Narasimhan. $\tau$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains. arXiv:2603.13686, 2026.
+\bibitem{cao} H.~Cao, I.~Driouich, E.~Thomas. Beyond Task Completion: Revealing Corrupt Success in LLM Agents through Procedure-Aware Evaluation. arXiv:2603.03116, 2026.
+\bibitem{nomos} M.-Y.~Yu, T.~Kim, J.~W.~Choi. NOMOS: Compiling Written Policies into Statically Verified Tool-Call Gates for LLM Agents. arXiv:2610.11030, 2026.
+\end{thebibliography}
+\end{document}

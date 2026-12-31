@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this study, please cite it as below.
+title: "Passed Without Checking: Identity Verification in Recorded tau2-bench Conversations"
+type: software
+authors:
+  - family-names: Tarigoppula
+    given-names: Sree Sai Abhinav
+    orcid: https://orcid.org/0009-0005-1542-0221
+date-released: 2026-12-31
+license: MIT
+repository-code: https://github.com/kratos0718/agent-rules-study

@@ -6,6 +6,10 @@ This checks how often that happened in 7,016 recorded airline and retail convers
 
 **Status: preliminary. No person has checked the flagged conversations yet. An AI model has labelled 50 of them (below).** A second script, written by a separate AI agent that hadn't seen the first, gave the same identity counts.
 
+**Who did what:** Claude, an AI model, wrote most of the code, ran the analysis, read the conversations quoted here and drafted the text, working for me. Where this page says "I", that includes work Claude did for me.
+
+**Paper:** [paper.pdf](paper/paper.pdf), a six-section version of the identity results.
+
 ## What it found
 
 **Changing data without asking, as far as these rules can detect it, was rare in the newer runs.** Among passing conversations that changed data:
@@ -93,7 +97,7 @@ Every call is in [voice_all.jsonl](voice_all.jsonl), and `classifier_check.py` p
 
 That made-up account led to one more question: how often does an agent state an order number it couldn't know? `invented_orders.py` looks for order numbers that aren't in the database and that no tool or customer had mentioned. It covers 6,840 retail conversations: the 1,824 voice calls and 5,016 text chats.
 
-It gave 5 hits. I read them all: one was a misheard digit and four were invented.
+It gave 5 hits. Claude read all five: one was a misheard digit and four were invented.
 
 | Conversation | What happened |
 |---|---|
@@ -151,7 +155,7 @@ Every newer run was compared with the published leaderboard. Thirteen match exac
 ## Earlier work
 
 - [Cao and others, 2026](https://arxiv.org/abs/2603.03116) used an AI judge over six kinds of fault on tau-bench and found 27% to 78% of passes had at least one. Those numbers cover far more than confirmation and other models, so they can't be compared directly with the ones here.
-- [NOMOS, 2026](https://arxiv.org/abs/2610.11030) checked policy rules in code on tau2-bench and found 52 of 239 passing retail runs of a Gemma model broke one, mostly missing confirmation.
+- [NOMOS, 2026](https://arxiv.org/abs/2610.11030) checked policy rules in code on tau2-bench and found 52 of 239 passing retail runs of a Gemma model broke at least one. Most of those were a second change made on a single yes, which the "no yes" count here allows.
 
 ## Run it
 
