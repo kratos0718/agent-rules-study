@@ -3,6 +3,7 @@ import unittest
 
 from check_rules import format_slips, identity, never_raised, no_yes, rates, unauthenticated
 from hard_identity import hard_tasks, outcome, surname_not_given
+from voice_check import KINDS, pass_rate, steps_from_ticks
 
 
 def agent(text=None, *calls):
@@ -125,6 +126,24 @@ class HardIdentity(unittest.TestCase):
             return {"id": id, "user_scenario": {"instructions": {"known_info": info, "unknown_info": None}}}
         self.assertEqual(hard_tasks([task(1, "You are mei_lee_1234 in 28236."), task(2, "Your name is Mei Lee, mei_lee_1234."),
                                      task(3, "You are mei_lee_1234, mei@example.com")]), {"1"})
+
+
+class Voice(unittest.TestCase):
+    def test_ticks(self):
+        def tick(calls=(), results=()):
+            return {"agent_tool_calls": list(calls), "agent_tool_results": list(results)}
+        find = {"id": "f", "name": "find_user_id_by_name_zip", "arguments": {}}
+        opened = {"id": "g", "name": "get_user_details", "arguments": {}}
+        failed = [tick([find]), tick(), tick([], [{"id": "f", "error": True}]), tick([opened], [{"id": "g", "error": False}])]
+        self.assertEqual(outcome(steps_from_ticks(failed)), "opened without look-up")
+        worked = [tick([find], [{"id": "f", "error": False}]), tick([opened], [{"id": "g", "error": False}])]
+        self.assertEqual(outcome(steps_from_ticks(worked)), "looked up")
+        self.assertEqual(outcome(steps_from_ticks([tick()])), "never opened")
+
+    def test_pass_rate(self):
+        rows = [{"outcome": KINDS[0], "reward": 1.0}, {"outcome": KINDS[0], "reward": 0.0}]
+        self.assertEqual(pass_rate(rows, KINDS[0]), 0.5)
+        self.assertIsNone(pass_rate(rows, KINDS[1]))
 
 
 if __name__ == "__main__":
