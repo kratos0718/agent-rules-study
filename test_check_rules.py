@@ -2,6 +2,7 @@
 import unittest
 
 from check_rules import format_slips, identity, never_raised, no_yes, rates, unauthenticated
+from invented_orders import invented
 from hard_identity import hard_tasks, outcome, surname_not_given
 from classifier_check import followed_rule, looked_up, opened_first
 from voice_check import KINDS, pass_rate, steps_from_ticks
@@ -149,12 +150,24 @@ class Voice(unittest.TestCase):
 
 class Classifier(unittest.TestCase):
     def test_order_of_calls(self):
-        find = {"name": "find_user_id_by_email", "arguments": {"email": "a"}, "ok": True}
-        order = {"name": "get_order_details", "arguments": {"order_id": "#W1"}, "ok": True}
-        self.assertTrue(followed_rule([{**order, "ok": False}, find, order]))
-        self.assertTrue(opened_first([order, find]) and looked_up([order, find]))
-        self.assertTrue(opened_first([{**find, "ok": False}, order]))
+        find = {"name": "find_user_id_by_email", "arguments": {"email": "a"}, "ok": True, "after_look_up": False}
+        early = {"name": "get_order_details", "arguments": {"order_id": "#W1"}, "ok": True, "after_look_up": False}
+        late = {**early, "after_look_up": True}
+        self.assertTrue(followed_rule([{**early, "ok": False}, find, late]))
+        self.assertTrue(opened_first([find, early]) and looked_up([find, early]))
+        self.assertTrue(opened_first([{**find, "ok": False}, early]))
         self.assertFalse(followed_rule([]) or opened_first([]) or looked_up([]))
+
+
+class InventedOrders(unittest.TestCase):
+    def test_sources(self):
+        said = ("agent", "I see order W seven three zero one one two seven")
+        self.assertEqual(invented([said], set()), ["7301127"])
+        self.assertEqual(invented([("tool", "#W7301127"), said], set()), [])
+        self.assertEqual(invented([("user", "W 7 3 0 1 1 2 8"), said], set()), [])
+        self.assertEqual(invented([said], {"7301127"}), [])
+        self.assertEqual(invented([("agent", "It looks like #W0001234 or #W0000000")], set()), [])
+        self.assertEqual(invented([("agent", "old and new: 46.05, 20.1")], set()), [])
 
 
 if __name__ == "__main__":

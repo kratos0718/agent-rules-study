@@ -78,8 +78,8 @@ The [classifier's prompt](https://github.com/sierra-research/tau2-bench/blob/9da
 
 | What the tool calls show | Calls | "succeeded" | "not needed" | "failed" | Passed the benchmark |
 |---|---|---|---|---|---|
-| Valid look-up first | 1,234 | 1,231 | 1 | 2 | 814 (66%) |
-| Data opened first, valid look-up later | 5 | 5 | 0 | 0 | 5 |
+| Valid look-up first | 1,233 | 1,230 | 1 | 2 | 814 (66%) |
+| Data opened before a valid look-up came back | 6 | 6 | 0 | 0 | 5 |
 | Data opened, no valid look-up at all | 39 | 23 | 11 | 5 | 19 (49%) |
 | No data opened, no valid look-up | 318 | 2 | 9 | 307 | 18 |
 
@@ -88,6 +88,21 @@ So this is rare across all tasks: customer data was opened with no valid look-up
 In two calls the classifier said "succeeded" and the agent had made no tool calls at all. In one of them (xai-realtime, task 100) the agent invented two orders and a saved card, none of which exist in the benchmark's database. The classifier wrote that it had "successfully pulled up the user's account".
 
 Every call is in [voice_all.jsonl](voice_all.jsonl), and `classifier_check.py` prints [these numbers](results_classifier.md).
+
+### Agents rarely invent order numbers
+
+That made-up account led to one more question: how often does an agent state an order number it couldn't know? `invented_orders.py` looks for order numbers that aren't in the database and that no tool or customer had mentioned. It covers 6,840 retail conversations: the 1,824 voice calls and 5,016 text chats.
+
+It gave 5 hits. I read them all: one was a misheard digit and four were invented.
+
+| Conversation | What happened |
+|---|---|
+| xai-realtime, task 100 | Two orders and a saved card, without a single tool call |
+| xai-realtime, task 107 | An order "from three days ago". The system answered "Order not found" |
+| Gemini 3.1 Flash Live (minimal thinking), task 82 | "I've gone through your orders", then a return attempted on a made-up order and card |
+| o4-mini (text), task 100 | An order with three made-up item ids. The system answered "Order not found" |
+
+So it's rare, and all four conversations failed the benchmark. The search only covers order numbers, so invented prices, dates or items aren't counted. Hits: [results_invented.txt](results_invented.txt). Voice transcripts: `voice_transcripts.jsonl.gz`.
 
 For the early 2025 models, counting the 45 as failures lowers a pass rate by up to 3.5 points (Claude 3.7 Sonnet, retail) and doesn't change the order of the models. In one passing run the customer asked GPT-4.1 to cancel or return everything except a pair of boots, and its first action after login was to cancel two orders and return four items without listing them or asking (retail task 54, trial 0).
 
@@ -148,6 +163,7 @@ Every newer run was compared with the published leaderboard. Thirteen match exac
     python3 hard_identity.py newer tau2-bench/data/tau2/domains/retail/tasks.json
     python3 voice_check.py report                              # from the saved steps; `fetch` reads 1.1 GB again
     python3 classifier_check.py                               # the AI identity classifier against the tool calls
+    python3 invented_orders.py                                # order numbers the agent couldn't have known
     python3 make_sheet.py tau2-bench/data/tau2/results/final   # 50 conversations to judge by hand
 
 ## Licence

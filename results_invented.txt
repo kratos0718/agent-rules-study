@@ -1,0 +1,6 @@
+voice gemini-3-1-flash-live-preview-thinking-minimal_google_2026-04-13 task 82 reward 0.0 ['0012345']
+voice xai-realtime_sierra_2026-03-03 task 59 reward 0.0 ['2702717']
+voice xai-realtime_sierra_2026-03-03 task 100 reward 0.0 ['7301127', '7301126']
+voice xai-realtime_sierra_2026-03-03 task 107 reward 0.0 ['9382304']
+text o4-mini task 100 passed False ['0023456']
+6840 retail conversations

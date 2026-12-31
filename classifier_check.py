@@ -14,13 +14,9 @@ def looked_up(calls: list[dict]) -> bool:
 
 
 def opened_first(calls: list[dict]) -> bool:
-    """Customer data was used before any look-up had worked."""
-    for c in calls:
-        if c["ok"] and c["name"] in LOOK_UPS:
-            return False
-        if c["ok"] and {"user_id", "order_id"} & c["arguments"].keys():
-            return True
-    return False
+    """Customer data was asked for, and returned, before any look-up had come back."""
+    return any(c["ok"] and not c["after_look_up"] and {"user_id", "order_id"} & c["arguments"].keys()
+               for c in calls)
 
 
 def followed_rule(calls: list[dict]) -> bool:
